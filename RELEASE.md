@@ -16,6 +16,10 @@ Releases are published **from a local machine** (there is no CI publish workflow
   guarded flow. Either set the account's 2FA to *authorization* only (not *authorization
   and writes*), or authenticate with a granular/automation access token.
 - A clean `main` with your changes committed.
+- A lockfile in sync with the versions being released — run `bun install` after
+  `bun run version-packages`. `bun publish` resolves the `workspace:` protocol against
+  `bun.lock`, so a stale lock silently rewrites `workspace:^` to the *previous* version
+  (e.g. `@reliquary/eslint-config-react@1.0.1` peering on `^1.0.0`).
 
 ## 1. Record changes
 

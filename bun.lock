@@ -23,14 +23,14 @@
     },
     "packages/eslint/eslint-config": {
       "name": "@reliquary/eslint-config",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "dependencies": {
         "@stylistic/eslint-plugin": "^2.0.0",
         "eslint-plugin-align-assignments": "^1.1.2",
         "eslint-plugin-align-import": "^1.0.0",
-        "eslint-plugin-import": "^2.29.1",
+        "eslint-plugin-import": "^2.31.0",
         "eslint-plugin-import-newlines": "^1.3.4",
-        "eslint-plugin-unused-imports": "^3.1.0",
+        "eslint-plugin-unused-imports": "^4.1.4",
         "globals": "^15.0.0",
         "typescript-eslint": "^8.0.0",
       },
@@ -44,11 +44,11 @@
     },
     "packages/eslint/eslint-config-react": {
       "name": "@reliquary/eslint-config-react",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "dependencies": {
-        "eslint-plugin-jest": "^28.0.0",
-        "eslint-plugin-react": "^7.34.1",
-        "eslint-plugin-testing-library": "^6.2.0",
+        "eslint-plugin-jest": "^28.7.0",
+        "eslint-plugin-react": "^7.35.0",
+        "eslint-plugin-testing-library": "^6.4.0",
       },
       "devDependencies": {
         "@reliquary/eslint-config": "workspace:*",
@@ -872,9 +872,7 @@
 
     "eslint-plugin-testing-library": ["eslint-plugin-testing-library@6.5.0", "", { "dependencies": { "@typescript-eslint/utils": "^5.62.0" }, "peerDependencies": { "eslint": "^7.5.0 || ^8.0.0 || ^9.0.0" } }, "sha512-Ls5TUfLm5/snocMAOlofSOJxNN0aKqwTlco7CrNtMjkTdQlkpSMaeTCDHCuXfzrI97xcx2rSCNeKeJjtpkNC1w=="],
 
-    "eslint-plugin-unused-imports": ["eslint-plugin-unused-imports@3.2.0", "", { "dependencies": { "eslint-rule-composer": "^0.3.0" }, "peerDependencies": { "@typescript-eslint/eslint-plugin": "6 - 7", "eslint": "8" }, "optionalPeers": ["@typescript-eslint/eslint-plugin"] }, "sha512-6uXyn6xdINEpxE1MtDjxQsyXB37lfyO2yKGVVgtD7WEWQGORSOZjgrD6hBhvGv4/SO+TOlS+UnC6JppRqbuwGQ=="],
-
-    "eslint-rule-composer": ["eslint-rule-composer@0.3.0", "", {}, "sha512-bt+Sh8CtDmn2OajxvNO+BX7Wn4CIWMpTRm3MaiKPCQcnnlm0CS2mhui6QaoeQugs+3Kj2ESKEEGJUdVafwhiCg=="],
+    "eslint-plugin-unused-imports": ["eslint-plugin-unused-imports@4.4.1", "", { "peerDependencies": { "@typescript-eslint/eslint-plugin": "^8.0.0-0 || ^7.0.0 || ^6.0.0 || ^5.0.0", "eslint": "^10.0.0 || ^9.0.0 || ^8.0.0" }, "optionalPeers": ["@typescript-eslint/eslint-plugin"] }, "sha512-oZGYUz1X3sRMGUB+0cZyK2VcvRX5lm/vB56PgNNcU+7ficUCKm66oZWKUubXWnOuPjQ8PvmXtCViXBMONPe7tQ=="],
 
     "eslint-scope": ["eslint-scope@8.4.0", "", { "dependencies": { "esrecurse": "^4.3.0", "estraverse": "^5.2.0" } }, "sha512-sNXOfKCn74rt8RICKMvJS7XKV/Xk9kA7DyJr8mJik3S7Cwgy3qlkkmyS2uQB3jiJg6VNdZd/pDBJu0nvG2NlTg=="],
 
