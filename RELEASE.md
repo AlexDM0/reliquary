@@ -4,6 +4,7 @@ How to cut a release of the `@reliquary` packages:
 
 - **event-bus family** — `@reliquary/event-bus`, then `@reliquary/event-bus-react` (peers on core).
 - **eslint family** — `@reliquary/eslint-config`, then `@reliquary/eslint-config-react` (peers on the base config).
+- **agentic-lint family** — `@reliquary/agentic-lint` (no internal dependencies; `oxlint` is an exact-version peer).
 
 Releases are published **from a local machine** (there is no CI publish workflow).
 
@@ -12,7 +13,7 @@ Releases are published **from a local machine** (there is no CI publish workflow
 - Membership of the `@reliquary` npm org with publish rights.
 - Logged in to npm: `bunx npm login`.
 - npm auth that does **not** require a per-publish one-time password, so the single
-  `bun run release:all` command can publish all four packages unattended through the
+  `bun run release:all` command can publish all five packages unattended through the
   guarded flow. Either set the account's 2FA to *authorization* only (not *authorization
   and writes*), or authenticate with a granular/automation access token.
 - A clean `main` with your changes committed.
@@ -51,7 +52,7 @@ This first runs `bun run verify` — the full stability gate across **all** pack
 (`build → typecheck → lint → test → check:exports`, the last being attw + publint). A
 failure anywhere aborts before *any* package is published. Only then does it publish each
 package in dependency order: `@reliquary/event-bus` → `@reliquary/event-bus-react`, then
-`@reliquary/eslint-config` → `@reliquary/eslint-config-react`. `bun publish` rewrites the
+`@reliquary/eslint-config` → `@reliquary/eslint-config-react`, then `@reliquary/agentic-lint`. `bun publish` rewrites the
 `workspace:` protocol to the real version (e.g. `workspace:^` → `^1.0.0`), and each
 package's `publishConfig.access: "public"` publishes the scoped packages publicly.
 
@@ -72,6 +73,7 @@ bun run release:event-bus
 bun run release:event-bus-react
 bun run release:eslint-config
 bun run release:eslint-config-react
+bun run release:agentic-lint
 ```
 
 Releasing a dependent package alone (`event-bus-react`, `eslint-config-react`) assumes the
@@ -101,13 +103,14 @@ npm view @reliquary/event-bus
 npm view @reliquary/event-bus-react
 npm view @reliquary/eslint-config
 npm view @reliquary/eslint-config-react
+npm view @reliquary/agentic-lint
 bunx @arethetypeswrong/cli @reliquary/event-bus
 bunx @arethetypeswrong/cli @reliquary/event-bus-react
 ```
 
 ## Notes
 
-- The event-bus packages build to `dist/` (gitignored, `files: ["dist"]`), so they must be
+- The event-bus and agentic-lint packages build to `dist/` (gitignored, `files: ["dist"]`), so they must be
   built before publishing — `bun run release:all` handles this. The eslint packages have no
   build step (they ship `index.js` directly).
 - Publish order matters: each family's base package must publish before the package that

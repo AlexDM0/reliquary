@@ -21,6 +21,12 @@ the `@reliquary` npm scope.
 | [`@reliquary/eslint-config`](packages/eslint/eslint-config) | Framework-agnostic ESLint 9 flat config (TypeScript + stylistic + imports). Plain ESM, no build. This repo dogfoods it. |
 | [`@reliquary/eslint-config-react`](packages/eslint/eslint-config-react) | React + Jest + Testing Library layer, composed on top of the base config. |
 
+### [agentic-lint](packages/agentic-lint) — an oxlint preset for agent-written TypeScript
+
+| Package | What |
+| --- | --- |
+| [`@reliquary/agentic-lint`](packages/agentic-lint/agentic-lint) | oxlint config with the 18 anti-slop rules, value alignment and unused-import removal. Ships ESM with types. |
+
 ## Layout
 
 ```
@@ -33,6 +39,9 @@ packages/
     eslint-config/       #   @reliquary/eslint-config
     eslint-config-react/ #   @reliquary/eslint-config-react
     docs/                #   eslint doc pages (live in the family)
+  agentic-lint/          # agentic-lint family
+    agentic-lint/        #   @reliquary/agentic-lint
+    docs/                #   agentic-lint doc pages (live in the family)
 docs/                    # umbrella VitePress shell (config + landing); sources each family's docs/
 ```
 
@@ -56,7 +65,7 @@ lives at `docs/`, while each family's pages live inside its package at
 
 ```sh
 bun install
-bun run build          # build all packages (event-bus core before react — peer order)
+bun run build          # build all packages (event-bus core before react — peer order — then agentic-lint)
 bun run test           # all packages
 bun run typecheck
 bun run check:exports  # attw + publint on every package

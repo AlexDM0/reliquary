@@ -13,6 +13,8 @@ Families:
   - **`@reliquary/eslint-config`** (`packages/eslint/eslint-config`) — framework-agnostic ESLint 9 flat config (TS + stylistic + imports). Plain ESM, **no build step** (ships `index.js` directly); plugins are runtime `dependencies`, `eslint` is a peer. Default export is a flat-config array.
   - **`@reliquary/eslint-config-react`** (`packages/eslint/eslint-config-react`) — React + Jest + Testing Library layer; default export is a flat-config array meant to be composed on top (`[...base, ...react]`). `@reliquary/eslint-config` + `eslint` are peers. Plain ESM, no build.
   - The root `eslint.config.mjs` dogfoods both.
+- **agentic-lint** (`packages/agentic-lint/`) — an oxlint preset for agent-written TypeScript.
+  - **`@reliquary/agentic-lint`** (`packages/agentic-lint/agentic-lint`) — oxlint config (default export, for `extends` in `oxlint.config.ts`) bundling a vendored copy of anti-slop's 18 rules and its own `align-values` rule as JavaScript plugins, plus unused-import removal. Builds to ESM + types; `oxlint` is an exact-version peer.
 
 Toolchain: Bun workspaces · tsdown (per-package ESM/CJS/types) · Changesets · attw + publint.
 Docs: one umbrella VitePress site — the shell (config + landing) at `docs/`, each family's
@@ -122,6 +124,7 @@ Doc ↔ code map:
 | `packages/event-bus/event-bus-react/src` (hooks) | `packages/event-bus/event-bus-react/README.md`, `packages/event-bus/docs/event-bus-react.md`, `packages/event-bus/docs/react-data-flow.md`; if it touches an accepted behaviour, `packages/event-bus/event-bus-react/CLAUDE.md` (or the family `packages/event-bus/CLAUDE.md` for a shared invariant) |
 | `packages/eslint/eslint-config/index.js` (base lint rules) | `packages/eslint/eslint-config/README.md`, `packages/eslint/README.md`, `packages/eslint/docs/eslint-config.md`, `README.md` |
 | `packages/eslint/eslint-config-react/index.js` (react lint rules) | `packages/eslint/eslint-config-react/README.md`, `packages/eslint/README.md`, `packages/eslint/docs/eslint-config.md`, `README.md` |
+| `packages/agentic-lint/agentic-lint/src` (preset, alignment rule, vendored anti-slop) | `packages/agentic-lint/agentic-lint/README.md`, `packages/agentic-lint/docs/agentic-lint.md`, `packages/agentic-lint/README.md`; a re-sync of anti-slop also updates `src/anti-slop/UPSTREAM.md` and `THIRD-PARTY-LICENSES.md`; an accepted behaviour, `packages/agentic-lint/agentic-lint/CLAUDE.md` |
 | Conceptual model, when-to-use, lossy/shared-state semantics | `packages/event-bus/docs/concepts.md` |
 | A family's package set, structure, or overview | the family README (`packages/<family>/README.md`) |
 | An accepted design decision (new, changed, or removed) | the right-level `CLAUDE.md` — a cross-cutting invariant in the family `packages/<family>/CLAUDE.md`, a package-specific one in that package's `CLAUDE.md`, monorepo-wide guidance in the root `CLAUDE.md` |
@@ -152,6 +155,9 @@ work in that package:
   (fail-fast, fixed delivery set), shared-state invariants.
 - `packages/event-bus/event-bus-react/CLAUDE.md` — React hooks: render-phase seed,
   render→effect window, once-per-mount `initialValue`, shared-state retention.
+- `packages/agentic-lint/agentic-lint/CLAUDE.md` — agentic-lint: vendored anti-slop kept
+  verbatim, exact oxlint pin, `align-values` parity with `@stylistic/key-spacing`,
+  formatter-before-fix order.
 
 When you make or change an accepted decision, record it at the right level — a shared
 invariant in the family `CLAUDE.md`, a package-specific one in that package's `CLAUDE.md`

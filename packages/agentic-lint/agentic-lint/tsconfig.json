@@ -1,0 +1,8 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["bun"]
+  },
+  "include": ["src", "test", "tsdown.config.ts"],
+  "exclude": ["src/anti-slop", "src/anti-slop-plugin.ts"]
+}

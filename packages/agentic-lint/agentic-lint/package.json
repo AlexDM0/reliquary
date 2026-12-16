@@ -1,0 +1,64 @@
+{
+  "name": "@reliquary/agentic-lint",
+  "version": "0.1.0",
+  "description": "An oxlint config for code written by AI agents: the 18 anti-slop rules, value alignment and unused-import removal, as one preset for oxlint.config.ts.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alex de Mulder",
+  "keywords": [
+    "oxlint",
+    "oxlint-config",
+    "lint",
+    "typescript",
+    "anti-slop",
+    "agents"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./anti-slop-plugin": {
+      "types": "./dist/anti-slop-plugin.d.ts",
+      "default": "./dist/anti-slop-plugin.js"
+    },
+    "./alignment-plugin": {
+      "types": "./dist/alignment-plugin.d.ts",
+      "default": "./dist/alignment-plugin.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "THIRD-PARTY-LICENSES.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.anti-slop.json",
+    "lint": "eslint src test",
+    "check:exports": "attw --pack . --profile esm-only && publint",
+    "release:npm": "bun ../../../scripts/release-package.ts"
+  },
+  "peerDependencies": {
+    "oxlint": "1.98.0"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "1.98.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.0",
+    "oxlint": "1.98.0",
+    "publint": "^0.3.0",
+    "tsdown": "^0.15.6",
+    "typescript": "^5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

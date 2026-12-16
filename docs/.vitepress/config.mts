@@ -26,6 +26,7 @@ export default withMermaid(defineConfig({
     'docs/index.md': 'index.md',
     'packages/event-bus/docs/:page': 'event-bus/:page',
     'packages/eslint/docs/:page': 'eslint/:page',
+    'packages/agentic-lint/docs/:page': 'agentic-lint/:page',
   },
   title: 'reliquary',
   description: 'A collection of small, type-safe npm packages.',
@@ -38,6 +39,7 @@ export default withMermaid(defineConfig({
     nav: [
       { text: 'event-bus', link: '/event-bus/' },
       { text: 'eslint', link: '/eslint/' },
+      { text: 'agentic-lint', link: '/agentic-lint/' },
     ],
     sidebar: {
       '/event-bus/': [
@@ -68,6 +70,14 @@ export default withMermaid(defineConfig({
           text: 'eslint',
           items: [
             { text: 'Guide', link: '/eslint/eslint-config' },
+          ],
+        },
+      ],
+      '/agentic-lint/': [
+        {
+          text: 'agentic-lint',
+          items: [
+            { text: 'Guide', link: '/agentic-lint/agentic-lint' },
           ],
         },
       ],

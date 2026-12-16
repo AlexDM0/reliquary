@@ -12,6 +12,9 @@ hero:
     - theme: alt
       text: eslint
       link: /eslint/
+    - theme: alt
+      text: agentic-lint
+      link: /agentic-lint/
 
 features:
   - title: "@reliquary/event-bus"
@@ -29,5 +32,9 @@ features:
   - title: "@reliquary/eslint-config-react"
     details: "React + Jest + Testing Library ESLint rules — the opt-in React layer for @reliquary/eslint-config, composed on top."
     link: /eslint/eslint-config#react-layer
+    linkText: Read the guide
+  - title: "@reliquary/agentic-lint"
+    details: "An oxlint preset for agent-written TypeScript: the 18 anti-slop rules, value alignment and unused-import removal."
+    link: /agentic-lint/agentic-lint
     linkText: Read the guide
 ---

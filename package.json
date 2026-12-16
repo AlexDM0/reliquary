@@ -10,7 +10,8 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "build:core": "bun run --filter '@reliquary/event-bus' build",
     "build:react": "bun run --filter '@reliquary/event-bus-react' build",
-    "build": "bun run build:core && bun run build:react",
+    "build:agentic-lint": "bun run --filter '@reliquary/agentic-lint' build",
+    "build": "bun run build:core && bun run build:react && bun run build:agentic-lint",
     "typecheck": "bun run --filter '*' typecheck",
     "test": "bun run --filter '*' test",
     "lint": "eslint packages",
@@ -21,11 +22,12 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "verify": "bun run build && bun run typecheck && bun run lint && bun run test && bun run check:exports",
-    "release:all": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/event-bus' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/event-bus-react' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config-react' release:npm",
+    "release:all": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/event-bus' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/event-bus-react' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config-react' release:npm && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/agentic-lint' release:npm",
     "release:event-bus": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/event-bus' release:npm",
     "release:event-bus-react": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/event-bus-react' release:npm",
     "release:eslint-config": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config' release:npm",
-    "release:eslint-config-react": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config-react' release:npm"
+    "release:eslint-config-react": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/eslint-config-react' release:npm",
+    "release:agentic-lint": "bun run verify && RELIQUARY_RELEASE=1 bun run --filter '@reliquary/agentic-lint' release:npm"
   },
   "devDependencies": {
     "@braintree/sanitize-url": "^7.1.2",
